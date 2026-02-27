@@ -1,0 +1,28 @@
+# NOTE: The user must add the utilities path to the PYTHONPATH in the notebook task.
+resources:
+  jobs:
+    job_genie_import:
+      name: job_genie_import
+      tasks:
+        - task_key: task_genie_import
+          notebook_task:
+            notebook_path: ./notebooks/genie_import.py
+            base_parameters:
+              host: ${var.host}
+              warehouse_id: ${var.warehouse_id}
+              target_genie_space_id: ${var.target_genie_space_id}
+              target_genie_dir: ${var.target_genie_dir}
+              json_path: ${var.json_path}
+
+    job_genie_export:
+      name: job_genie_export
+      tasks:
+        - task_key: task_genie_export
+          notebook_task:
+            notebook_path: ./notebooks/genie_export.py
+            base_parameters:
+              host: ${var.host}
+              root_dir: ${var.root_dir}
+              source_genie_space_id: ${var.source_genie_space_id}
+              genie_export_filename: ${var.genie_export_filename} 
+

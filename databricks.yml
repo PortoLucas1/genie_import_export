@@ -1,0 +1,64 @@
+# This is a Databricks asset bundle definition for genie_ops_demo.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: genie_ops_demo
+
+permissions:
+  - group_name: genie_import_export_dev
+    level: CAN_MANAGE
+  - service_principal_name: 7f724768-4f35-4aea-8f3d-24e8bebc0bc8
+    level: CAN_MANAGE
+
+include:
+
+  - resources/*.yml
+sync:
+  include:
+    - "*.py"
+    - "*/"
+  exclude:
+    - .databricks/**
+
+variables:
+  deployment_identity:
+    description: Identity that should retain CAN_MANAGE on bundle resources
+  host:
+    description: Databricks workspace hostname
+  warehouse_id:
+    description: SQL warehouse ID for Genie operations
+  root_dir: 
+    description: Root directory where genie JSON or genie will be created.
+  source_genie_space_id:
+    description: Source Genie space ID for export/import operations
+  genie_export_filename:
+    description: Filename of the genie export JSON 
+  target_genie_space_id:
+    description: Target Genie space ID for import operations
+    default: None
+  target_genie_dir:
+    description: Path where genie space lives on the databricks workspace
+  json_path: 
+    description: path of the genie JSON export
+
+targets:
+  example_target:
+    mode: development
+    default: true
+    workspace:
+      host: https://fe-vm-vdm-classic-b8uaoy.cloud.databricks.com/
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    permissions:
+      - user_name: michael.berk@databricks.com
+        level: CAN_MANAGE
+    variables:
+      deployment_identity: 7f724768-4f35-4aea-8f3d-24e8bebc0bc8
+      host: https://fe-vm-vdm-classic-b8uaoy.cloud.databricks.com/
+      warehouse_id: bf9c9a71d18f1169
+      root_dir: /Workspace/Users/${workspace.current_user.userName}
+      source_genie_space_id: 01f0d9bed74d1fa59dbf1dd0f689c5fc
+      genie_export_filename: genie_export
+      target_genie_space_id: None
+      target_genie_dir: /Workspace/Users/${workspace.current_user.userName}
+      json_path: ${workspace.root_path}/files/genie_export.json
+    run_as:
+      service_principal_name: 7f724768-4f35-4aea-8f3d-24e8bebc0bc8
